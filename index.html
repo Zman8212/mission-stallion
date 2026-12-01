@@ -11,7 +11,7 @@ const nightHours = [8.19,4.42,8.24,5.83,8.0,7.63,6.91];
 const napHours = [0.0,0.12,0.0,0.0,0.0,0.31,0.0];
 const sleepHours = [8.19,4.54,8.24,5.83,8.0,7.94,6.91];
 const sleepScores = [91,59,95,68,null,82,73];
-const readiness = [86,53,88,69,null,77,78];
+const readiness = [85,53,88,69,null,77,78];
 const hrv = [51,21,43,34,null,41,49];
 const restingHR = [50,63,51,55,null,57,52];
 // Apple Health is current through Nov 29; Nov 29 is partial and Nov 30-Dec 1 are unavailable.
@@ -21,7 +21,7 @@ const steps = [4606,7467,14548,15525,4098,null,null];
 // debt_t = 0.867*debt_(t-1) + 0.133*(8.0 - TST_t), deficit clipped below at -0.9h (sleep-banking cap, Ramakrishnan 2016).
 // TST is the DAILY total: overnight sleep plus any daytime sleep Oura logged, matching how Oura totals a day.
 const debtLabels = ["11/18","11/19","11/20","11/21","11/22","11/23","11/24","11/25","11/26","11/27","11/28","11/29","11/30","12/1"];
-const debtHours = [1.22,1.08,1.3,1.11,1.27,1.2,0.97,0.81,1.16,0.98,1.14,0.98,0.86,0.89];
+const debtHours = [1.22,1.08,1.3,1.11,1.27,1.2,0.97,0.81,1.17,0.98,1.14,0.99,0.86,0.89];
 
 const chartDefaults = {
   responsive: true,
