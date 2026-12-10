@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEXA · Mission Stallion</title><style>
+:root{color-scheme:light dark;--bg:#f5f7f8;--card:#fff;--ink:#142129;--muted:#52616a;--line:#d9e0e3;--green:#167548;--yellow:#8d5b00;--red:#ac3440;--accent:#0b6b79}
+@media(prefers-color-scheme:dark){:root{--bg:#0c151b;--card:#14212a;--ink:#f3f6f7;--muted:#aebfc7;--line:#344650;--green:#6ee2a4;--yellow:#ffd36c;--red:#ff8e95;--accent:#82dce5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,sans-serif}header,main{max-width:1180px;margin:auto;padding:20px}h1{font-size:clamp(24px,4vw,38px);margin:0}h2{font-size:20px;margin:26px 0 12px}.subtitle,.updated,.small{color:var(--muted);font-size:13px}.tabnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tabnav a{padding:8px 11px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}.tabnav a.active{background:var(--accent);color:var(--bg)}.score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile,.priority,.chart-card,.detail-card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.tile-label{font-weight:700;font-size:13px}.big{font-size:clamp(28px,4vw,45px);font-weight:750;line-height:1.1;margin:5px 0}.target,.detail{color:var(--muted);font-size:13px}.good{color:var(--green)}.ok{color:var(--yellow)}.bad{color:var(--red)}.neutral{color:var(--muted)}.spark{display:block;width:100%;height:38px;margin-top:8px}.spark circle.current{stroke:var(--ink);stroke-width:2}.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.chip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px}.priorities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.priority strong{display:block;margin-bottom:5px}.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.chart-card{margin-bottom:12px}.chart-container{position:relative;height:200px}.chart-card h3{font-size:15px;margin:0 0 8px}.chart-card p{margin:8px 0 0;color:var(--muted);font-size:13px}details{margin:24px 0}summary{cursor:pointer;font-size:18px;font-weight:700}.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day-cell{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;font-size:11px}.day-value{font-weight:700;font-size:17px}.insights{padding-left:20px}.insights li{margin:5px 0}.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.comparison .score-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.comparison .big{font-size:27px}.compare-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}ul{padding-left:20px}li{margin:5px 0}
+@media(max-width:640px){header,main{padding:14px}.score-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile,.priority,.chart-card{padding:11px}.priorities,.chart-grid,.comparison,.compare-list{grid-template-columns:1fr}.comparison .score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.day-grid{grid-template-columns:repeat(4,1fr)}.big{font-size:30px}}
+
+body{font-variant-numeric:tabular-nums}
+main.dexa{padding-top:0}
+.dexa h2{margin-top:0}
+.scan-date{margin:0 0 16px}
+.scan-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.scan-grid .big{font-size:clamp(23px,4vw,36px);white-space:nowrap}
+.scan-card,.scan-goal{margin-top:14px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.scan-goal{border-top:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--card))}
+.scan-goal h2{font-size:clamp(20px,3vw,26px)}
+.scan-goal p{margin:10px 0}
+.scan-goal progress{display:block;width:100%;height:12px;accent-color:var(--accent);margin-top:16px}
+.scan-goal .endpoints{display:flex;justify-content:space-between;margin-top:3px}
+.dexa table{width:100%;border-collapse:collapse;font-size:14px}
+.dexa th,.dexa td{padding:9px 7px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+.dexa th:first-child,.dexa td:first-child,.road td:last-child,.road th:last-child{text-align:left}
+.road th:nth-child(2),.road td:nth-child(2),.road td:nth-child(3){white-space:nowrap}
+.road tr[aria-current=true]{background:color-mix(in srgb,var(--accent) 13%,var(--card))}
+.scan-history small{display:block;color:var(--muted)}
+.scan-history td{white-space:nowrap}
+.scan-foot{margin:16px 0 20px}
+@media(max-width:650px){
+  header,main.dexa{padding-left:14px;padding-right:14px}
+  .scan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scan-card,.scan-goal{padding:14px}
+  .dexa table{font-size:12px}
+  .dexa td,.dexa th{padding:8px 4px}
+}
+</style></head>
+<body><header><h1>DEXA</h1><div class="subtitle">Body scan results and the goal they set.</div>
+<div class="updated">built 2026-12-10</div><!-- TABNAV START --><nav class="tabnav" aria-label="Mission Stallion pages"><a href="index.html" class="">Dashboard</a><a href="krista.html" class="">For Krista</a><a href="food.html" class="">Food Journal</a><a href="schedule.html" class="">Last 7 days</a><a href="energy-balance.html" class="">Energy Balance</a><a href="longview.html" class="">Long View</a><a href="dexa.html" class="active">DEXA</a></nav><!-- TABNAV END --></header>
+<main class="dexa">
+<p class="scan-date">Scan 1: Dec 9, 2026, BCN Body Scan.<br><span class="small">177 cm (5′9.75″) · Age 34 · Male</span></p>
+<div class="scan-grid"><article class="tile"><div class="tile-label">Body fat</div><div class="big">28%</div><div class="small"></div></article><article class="tile"><div class="tile-label">Weight</div><div class="big">209.4 lb</div><div class="small">(95.0 kg)</div></article><article class="tile"><div class="tile-label">Lean mass</div><div class="big">150.8 lb</div><div class="small">(68.4 kg)<br>Everything that isn't fat: muscle, bone, organs, water.</div></article><article class="tile"><div class="tile-label">Fat</div><div class="big">58.6 lb</div><div class="small">(26.6 kg)</div></article></div>
+<section class="scan-goal">
+<h2>Goal: 14% body fat, keeping all 150.8 lb of lean mass.</h2>
+<p>That's <strong>175.3 lb</strong>. About <strong>34 lb</strong> of fat to lose.</p>
+<p>At 1 lb a week: about 34 weeks, around <strong>August 2027</strong>.</p>
+<progress aria-label="Progress from scan weight to goal weight" value="0.0000" max="100"></progress>
+<div class="small endpoints"><span>Start 209.4 lb</span><span>Goal 175.3 lb</span></div>
+<p>Now: <strong>209.4 lb</strong> (Dec 9, 2026). 0 lb down, 34.1 lb to go.</p>
+<p class="small">Estimated body fat now: 28.0% (assumes lean mass unchanged; the next scan checks it).</p>
+</section>
+<section class="scan-card"><h2>The road there</h2>
+<table class="road"><thead><tr><th>Stage</th><th>Body fat</th><th>Weight</th><th>What it looks like</th></tr></thead><tbody><tr aria-current=true><th scope="row">Now (Dec 2026)</th><td>28%</td><td>209.4 lb</td><td>Soft belly and love handles; shoulders and upper back already decent.</td></tr><tr><th scope="row">Halfway</th><td>22%</td><td>193.3 lb</td><td>Belly clearly smaller but still soft. No abs yet. Shoulders start to look wider than the waist.</td></tr><tr><th scope="row">Goal</th><td>14%</td><td>175.3 lb</td><td>Flat stomach, faint upper abs in overhead light. Firmer chest, leaner face. Lean and fit, not a six-pack.</td></tr></tbody></table>
+</section>
+<section class="scan-card"><h2>What the numbers mean</h2><ul>
+<li>Lean mass for your height (FFMI) is about 21.6. Untrained men are usually 18 to 20, so there's more muscle under the fat than it looks.</li>
+<li>Fat sits mostly in the lower belly, then love handles and chest. Those usually go last.</li>
+<li>Creatine adds about 2 to 4 lb of water, so the scale reads a little high.</li>
+</ul></section>
+<section class="scan-card"><h2>Next scans</h2><ul><li><strong>Scan 2: May 6 to 12, 2027.</strong> Maintenance week, about 5 months and about 16 lb in. Expect about 189 lb.</li><li><strong>Scan 3: mid Aug 2027.</strong> A few days into maintenance at goal. Confirms 14%.</li></ul>
+<p>Go in the morning, fasted, no workout first. Same conditions every time.</p></section>
+<section class="scan-card"><h2>After the cut</h2>
+<p>Likely 6 to 10 lb more muscle over about 2 years of lean gains (range 5 to 12). Peak about 182 to 187 lb at 14% body fat, around mid 2029.</p></section>
+<section class="scan-card"><h2>Scan history</h2>
+<table class="scan-history"><thead><tr><th>Date</th><th>Weight lb</th><th>Body fat %</th><th>Lean lb</th><th>Fat lb</th></tr></thead><tbody><tr><th scope="row">Dec 9, 2026</th><td>209.4</td><td>28.0%</td><td>150.8</td><td>58.6</td></tr></tbody></table>
+</section>
+<p class="small scan-foot">Weights at each stage assume all lean mass is kept. DEXA lean mass includes water and stored carbs, so it often reads 2 to 5 lb lower after a long cut even when no muscle is lost.</p>
+</main></body></html>

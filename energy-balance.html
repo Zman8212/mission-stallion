@@ -59,16 +59,16 @@
 <div class="header">
   <h1>Mission Stallion</h1>
   <div class="subtitle">Energy Balance - estimate what we can, prove it when the logs are ready</div>
-  <div class="updated">Window: 2026-11-27 to 2026-12-10 · Refreshed Dec 10, 2026 3:53 PM CEST<br>Oura: live REST API · Hevy: saved hevy-cache.json</div>
-  <!-- TABNAV START --><nav class="tabnav" aria-label="Mission Stallion pages"><a href="index.html">Dashboard</a><a href="krista.html">For Krista</a><a href="food.html">Food Journal</a><a href="schedule.html">Last 7 days</a><a href="energy-balance.html" class="active">Energy Balance</a><a href="longview.html">Long View</a></nav><!-- TABNAV END -->
+  <div class="updated">Window: 2026-11-27 to 2026-12-10 · Refreshed Dec 10, 2026 8:01 PM CEST<br>Oura: live REST API · Hevy: saved hevy-cache.json</div>
+  <!-- TABNAV START --><nav class="tabnav" aria-label="Mission Stallion pages"><a href="index.html">Dashboard</a><a href="krista.html">For Krista</a><a href="food.html">Food Journal</a><a href="schedule.html">Last 7 days</a><a href="energy-balance.html" class="active">Energy Balance</a><a href="longview.html">Long View</a><a href="dexa.html">DEXA</a></nav><!-- TABNAV END -->
 </div>
 
 <div class="section-title">1. Estimated Daily Burn <span class="section-kicker">temporary estimate, not the final answer</span></div>
 <div class="grid">
-  <div class="card"><div class="card-label">Oura Raw</div><div class="card-value">3,227 kcal</div><div class="card-detail">Mean daily <code>total_calories</code>. 14 of 14 Oura activity days available.</div></div>
+  <div class="card"><div class="card-label">Oura Raw</div><div class="card-value">3,238 kcal</div><div class="card-detail">Mean daily <code>total_calories</code>. 14 of 14 Oura activity days available.</div></div>
   <div class="card"><div class="card-label">Workout Compensation</div><div class="card-value ok">4 kcal</div><div class="card-detail">Daily average added for ring-off Hevy time. 4 Hevy sessions · 55 kcal total across 14 days · includes 7% EPOC.</div></div>
-  <div class="card"><div class="card-label">Adjusted Burn</div><div class="card-value good">3,230 kcal</div><div class="card-detail">Oura raw + workout compensation. Estimate only; back-calculated TDEE below supersedes this when ready.</div></div>
-  <div class="card"><div class="card-label">Uncertainty Band</div><div class="card-value">2,746-3,715</div><div class="card-detail">&plusmn;15% around adjusted burn because wearable calorie estimates are noisy. Using latest logged weight: 207.4 lb from 2026-12-08.</div></div>
+  <div class="card"><div class="card-label">Adjusted Burn</div><div class="card-value good">3,242 kcal</div><div class="card-detail">Oura raw + workout compensation. Estimate only; back-calculated TDEE below supersedes this when ready.</div></div>
+  <div class="card"><div class="card-label">Uncertainty Band</div><div class="card-value">2,756-3,728</div><div class="card-detail">&plusmn;15% around adjusted burn because wearable calorie estimates are noisy. Using latest logged weight: 207.4 lb from 2026-12-08.</div></div>
 </div>
 
 <div class="section-title">2. Back-Calculated TDEE <span class="section-kicker">the real answer</span></div>
@@ -99,9 +99,9 @@
 <div style="height:40px;"></div>
 <script>
 const labels = ["11/27","11/28","11/29","11/30","12/1","12/2","12/3","12/4","12/5","12/6","12/7","12/8","12/9","12/10"];
-const ouraRaw = [3469.0,4415.0,2580.0,3381.0,3208.0,3045.0,3079.0,2958.0,3702.0,3070.0,3393.0,2793.0,3184.0,2894.1];
+const ouraRaw = [3469.0,4415.0,2580.0,3381.0,3208.0,3045.0,3079.0,2958.0,3702.0,3070.0,3393.0,2793.0,3184.0,3053.1];
 const workoutComp = [0.0,0.0,0.0,0.0,-25.6,0.0,47.9,0.0,0.0,0.0,0.0,-11.1,0.0,43.7];
-const adjustedBurn = [3526.2,4520.1,2975.9,3575.4,3329.8,3279.4,3171.5,3034.8,3844.7,3098.2,3437.7,2979.5,3437.2,3018.5];
+const adjustedBurn = [3526.2,4520.1,2975.9,3575.4,3329.8,3279.4,3171.5,3034.8,3844.7,3098.2,3437.7,2979.5,3437.2,3177.5];
 const intake = [null,null,null,null,null,420.0,1000.0,null,null,null,3887.0,2815.0,1560.0,null];
 const intakeComplete = [false,false,false,false,false,false,false,false,false,false,false,false,false,false];
 const cumulativeDeficit = [null,null,null,null,null,2859.4,5030.9,null,null,null,4581.6,4746.1,6623.3,null];
