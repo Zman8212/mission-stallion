@@ -59,16 +59,16 @@
 <div class="header">
   <h1>Mission Stallion</h1>
   <div class="subtitle">Energy Balance - estimate what we can, prove it when the logs are ready</div>
-  <div class="updated">Window: 2026-12-08 to 2026-12-21 · Refreshed Dec 21, 2026 3:36 PM CEST<br>Oura: live REST API · Hevy: saved hevy-cache.json</div>
+  <div class="updated">Window: 2026-12-08 to 2026-12-21 · Refreshed Dec 21, 2026 8:02 PM CEST<br>Oura: live REST API · Hevy: saved hevy-cache.json</div>
   <!-- TABNAV START --><nav class="tabnav" aria-label="Mission Stallion pages"><a href="index.html">Dashboard</a><a href="krista.html">For Krista</a><a href="food.html">Food Journal</a><a href="schedule.html">Last 7 days</a><a href="energy-balance.html" class="active">Energy Balance</a><a href="longview.html">Long View</a><a href="dexa.html">DEXA</a></nav><!-- TABNAV END -->
 </div>
 
 <div class="section-title">1. Estimated Daily Burn <span class="section-kicker">temporary estimate, not the final answer</span></div>
 <div class="grid">
-  <div class="card"><div class="card-label">Oura Raw</div><div class="card-value">3,022 kcal</div><div class="card-detail">Mean daily <code>total_calories</code>. 14 of 14 Oura activity days available.</div></div>
+  <div class="card"><div class="card-label">Oura Raw</div><div class="card-value">3,029 kcal</div><div class="card-detail">Mean daily <code>total_calories</code>. 14 of 14 Oura activity days available.</div></div>
   <div class="card"><div class="card-label">Workout Compensation</div><div class="card-value ok">-2 kcal</div><div class="card-detail">Daily average added for ring-off Hevy time. 4 Hevy sessions · -21 kcal total across 14 days · includes 7% EPOC. E-bike correction: 2 Oura cycling session(s) counted at 40%, removing 115 kcal across 14 days.</div></div>
-  <div class="card"><div class="card-label">Adjusted Burn</div><div class="card-value good">3,021 kcal</div><div class="card-detail">Oura raw + workout compensation. Estimate only; back-calculated TDEE below supersedes this when ready.</div></div>
-  <div class="card"><div class="card-label">Uncertainty Band</div><div class="card-value">2,568-3,474</div><div class="card-detail">&plusmn;15% around adjusted burn because wearable calorie estimates are noisy. Using latest logged weight: 207.4 lb from 2026-12-08.</div></div>
+  <div class="card"><div class="card-label">Adjusted Burn</div><div class="card-value good">3,028 kcal</div><div class="card-detail">Oura raw + workout compensation. Estimate only; back-calculated TDEE below supersedes this when ready.</div></div>
+  <div class="card"><div class="card-label">Uncertainty Band</div><div class="card-value">2,574-3,482</div><div class="card-detail">&plusmn;15% around adjusted burn because wearable calorie estimates are noisy. Using latest logged weight: 207.4 lb from 2026-12-08.</div></div>
 </div>
 
 <div class="section-title">2. Back-Calculated TDEE <span class="section-kicker">the real answer</span></div>
@@ -99,9 +99,9 @@
 <div style="height:40px;"></div>
 <script>
 const labels = ["12/8","12/9","12/10","12/11","12/12","12/13","12/14","12/15","12/16","12/17","12/18","12/19","12/20","12/21"];
-const ouraRaw = [2793.0,3212.4,3427.0,3250.1,3233.0,3622.0,2234.0,2452.0,3335.0,3739.0,2832.0,2908.0,2883.0,2391.0];
+const ouraRaw = [2793.0,3212.4,3427.0,3250.1,3233.0,3622.0,2234.0,2452.0,3335.0,3739.0,2832.0,2908.0,2883.0,2490.0];
 const workoutComp = [-11.1,0.0,43.7,0.0,-57.2,0.0,0.0,0.0,0.0,3.3,0.0,0.0,0.0,0.0];
-const adjustedBurn = [3048.5,3517.3,3574.1,3320.6,3382.8,3699.6,2281.0,2495.1,3404.8,3792.5,2973.9,3056.2,2905.0,2391.0];
+const adjustedBurn = [3048.5,3517.3,3574.1,3320.6,3382.8,3699.6,2281.0,2495.1,3404.8,3792.5,2973.9,3056.2,2905.0,2491.6];
 const intake = [2815.0,1560.0,2775.0,2585.0,4175.0,2925.0,2695.0,2878.0,2257.0,3014.0,2535.0,2256.0,null,null];
 const intakeComplete = [false,false,false,false,false,false,false,false,false,false,false,false,false,false];
 const cumulativeDeficit = [233.5,2190.8,2989.9,3725.5,2933.3,3707.9,3293.9,2911.0,4058.8,4837.3,5276.2,6076.4,null,null];
